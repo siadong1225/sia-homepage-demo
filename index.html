@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>董思佳 Sia Dong | 个人主页</title>
+<meta name="description" content="董思佳（Sia Dong）的个人主页 —— 精算与保险方向，湖南大学精算学本科，复旦大学保险专硕在读。">
+<style>
+  :root{
+    --navy:#1F4E79;
+    --navy-2:#2C6499;
+    --navy-soft:#E8EEF5;
+    --cream:#FAF7F0;
+    --cream-2:#FFFDF9;
+    --ink:#22303C;
+    --ink-soft:#5A6B7B;
+    --line:#E3DCCE;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(31,78,121,.06);
+    --shadow-hover:0 10px 26px rgba(31,78,121,.14);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.8;
+    letter-spacing:.01em;
+  }
+
+  a{color:var(--navy-2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- 顶部 ---------- */
+  .hero{
+    background:linear-gradient(160deg,#1F4E79 0%,#26598A 55%,#1A4368 100%);
+    color:#fff;
+    padding:clamp(48px,9vw,88px) 20px clamp(40px,7vw,72px);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-90px;top:-90px;
+    width:280px;height:280px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  .hero-inner{
+    max-width:940px;
+    margin:0 auto;
+    position:relative;
+    z-index:1;
+  }
+  .hero h1{
+    margin:0;
+    font-size:clamp(30px,6.2vw,46px);
+    line-height:1.25;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  .hero h1 .en{
+    display:block;
+    font-size:clamp(14px,2.6vw,18px);
+    font-weight:400;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    opacity:.72;
+    margin-bottom:.55em;
+  }
+  .hero .tagline{
+    margin:14px 0 0;
+    font-size:clamp(15px,3.1vw,18px);
+    color:rgba(255,255,255,.9);
+    max-width:34em;
+  }
+  .chips{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:0;
+    margin:26px 0 0;
+  }
+  .chips li{
+    font-size:13px;
+    line-height:1.6;
+    padding:5px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);
+    color:rgba(255,255,255,.95);
+    white-space:nowrap;
+  }
+
+  /* ---------- 主体 ---------- */
+  main{
+    max-width:940px;
+    margin:0 auto;
+    padding:clamp(36px,7vw,64px) 20px clamp(40px,7vw,64px);
+  }
+
+  section{scroll-margin-top:20px;}
+  section + section{margin-top:clamp(40px,7vw,60px);}
+
+  .sec-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 0 22px;
+    font-size:clamp(19px,3.6vw,23px);
+    font-weight:700;
+    color:var(--navy);
+    letter-spacing:.04em;
+  }
+  .sec-title::before{
+    content:"";
+    width:5px;
+    height:1.05em;
+    border-radius:3px;
+    background:var(--navy);
+    flex:none;
+  }
+  .sec-title .en{
+    font-size:12px;
+    font-weight:400;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    opacity:.85;
+  }
+
+  /* ---------- 简介 ---------- */
+  .about-card{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(22px,4.6vw,34px);
+  }
+  .about-card p{
+    margin:0;
+    color:var(--ink);
+    font-size:clamp(15px,3vw,16.5px);
+  }
+  .about-card p + p{margin-top:14px;}
+
+  .edu{
+    list-style:none;
+    margin:24px 0 0;
+    padding:22px 0 0;
+    border-top:1px dashed var(--line);
+    display:grid;
+    gap:14px;
+  }
+  .edu li{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 14px;
+  }
+  .edu .school{
+    font-weight:700;
+    color:var(--navy);
+    font-size:16px;
+  }
+  .edu .major{color:var(--ink-soft);font-size:15px;}
+  .edu .year{
+    margin-left:auto;
+    font-size:13.5px;
+    color:var(--navy-2);
+    background:var(--navy-soft);
+    border-radius:999px;
+    padding:2px 12px;
+    white-space:nowrap;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- 卡片 ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-left:4px solid var(--navy);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-hover);
+    border-left-color:var(--navy-2);
+  }
+  .card .kicker{
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--navy-2);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .card h3{
+    margin:0;
+    font-size:17px;
+    line-height:1.55;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .card .meta{
+    margin:8px 0 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .card ul{
+    margin:14px 0 0;
+    padding-left:0;
+    list-style:none;
+    display:grid;
+    gap:8px;
+  }
+  .card li{
+    position:relative;
+    padding-left:17px;
+    font-size:14.5px;
+    line-height:1.75;
+    color:var(--ink);
+  }
+  .card li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.72em;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--navy-2);
+    opacity:.55;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px dashed var(--line);
+  }
+  .tags span{
+    font-size:12.5px;
+    line-height:1.6;
+    padding:2px 10px;
+    border-radius:6px;
+    background:var(--navy-soft);
+    color:var(--navy);
+    white-space:nowrap;
+  }
+
+  /* ---------- 联系方式 ---------- */
+  .contact{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(24px,5vw,38px);
+    text-align:center;
+  }
+  .contact p{
+    margin:0 0 20px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  .mail{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    max-width:100%;
+    padding:13px 24px;
+    border-radius:999px;
+    background:var(--navy);
+    color:#fff;
+    font-size:clamp(14px,3.2vw,16px);
+    letter-spacing:.03em;
+    box-shadow:0 6px 18px rgba(31,78,121,.22);
+    transition:background .2s ease,transform .2s ease;
+    word-break:break-all;
+  }
+  .mail:hover{
+    background:var(--navy-2);
+    text-decoration:none;
+    transform:translateY(-2px);
+  }
+  .mail svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:26px 20px 34px;
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    background:var(--cream);
+  }
+
+  /* ---------- 小屏微调 ---------- */
+  @media (max-width:520px){
+    body{font-size:15.5px;}
+    .edu li{gap:2px 10px;}
+    .edu .year{margin-left:0;}
+    .grid{grid-template-columns:1fr;}
+    .card{padding:20px 18px 18px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>
+      <span class="en">Sia Dong</span>
+      董思佳
+    </h1>
+    <p class="tagline">精算与保险方向 · 从风险定价的数学建模，到固收与咨询的实务落地。</p>
+    <ul class="chips">
+      <li>湖南大学 · 精算学本科</li>
+      <li>复旦大学 · 保险专硕在读</li>
+      <li>游泳</li>
+      <li>麻将</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- 简介 -->
+  <section id="about">
+    <h2 class="sec-title">简介 <span class="en">About</span></h2>
+    <div class="about-card">
+      <p>
+        你好，我是董思佳（Sia Dong）。本科就读于湖南大学精算学专业，系统学习了概率统计、
+        利息理论、寿险与非寿险精算等课程；现于复旦大学攻读保险专业硕士，继续在风险管理与
+        保险定价方向深耕。
+      </p>
+      <p>
+        我的兴趣集中在「把模型算清楚，也把事情说清楚」——既习惯用 Markov 链、损失分布和
+        数值方法去拆解一个定价问题，也享受在券商固收与咨询项目中，把数据整理成可以直接
+        支撑决策的结论。生活里，游泳让我保持规律与耐力，麻将则是我喜欢的另一种概率游戏。
+      </p>
+
+      <ul class="edu">
+        <li>
+          <span class="school">复旦大学</span>
+          <span class="major">保险专业硕士（在读）</span>
+          <span class="year">2026 — 至今</span>
+        </li>
+        <li>
+          <span class="school">湖南大学</span>
+          <span class="major">精算学 · 本科</span>
+          <span class="year">2022 — 2026</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 实习经历 -->
+  <section id="internship">
+    <h2 class="sec-title">实习经历 <span class="en">Internship</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="kicker">Fixed Income</div>
+        <h3>某券商 · 固定收益部</h3>
+        <p class="meta">固收研究 / 交易支持 · 实习</p>
+        <ul>
+          <li>跟踪利率债与信用债一级发行与二级成交情况，维护每日市场数据台账。</li>
+          <li>协助搭建收益率曲线与信用利差分析表，输出周度市场观察与数据底稿。</li>
+          <li>参与宏观利率与流动性专题的资料整理，支持研究报告撰写与图表制作。</li>
+        </ul>
+        <div class="tags">
+          <span>债券市场</span><span>收益率曲线</span><span>信用利差</span><span>Excel / Python</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Consulting</div>
+        <h3>四大会计师事务所 · 咨询</h3>
+        <p class="meta">咨询实习生 · 金融服务方向</p>
+        <ul>
+          <li>参与保险及金融机构咨询项目，负责行业研究与竞品数据收集整理。</li>
+          <li>协助梳理客户业务流程与访谈纪要，提炼关键问题与改进建议。</li>
+          <li>支持交付物制作，完成数据核对、图表绘制与汇报材料撰写。</li>
+        </ul>
+        <div class="tags">
+          <span>行业研究</span><span>数据分析</span><span>访谈纪要</span><span>汇报材料</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 科研项目 -->
+  <section id="research">
+    <h2 class="sec-title">科研项目 <span class="en">Research</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="kicker">Actuarial Modeling</div>
+        <h3>基于 Markov 链的重大疾病保险定价研究</h3>
+        <p class="meta">多状态模型 · 健康—患病—身故转移</p>
+        <ul>
+          <li>将被保险人状态划分为健康、患病、身故等多状态，构建连续时间 Markov 链定价框架。</li>
+          <li>基于重疾经验发生率与生命表，估计状态间转移强度与转移概率矩阵。</li>
+          <li>通过数值求解完成保费与准备金测算，并对发病率、折现率做敏感性分析。</li>
+        </ul>
+        <div class="tags">
+          <span>Markov 链</span><span>多状态模型</span><span>重疾险定价</span><span>敏感性分析</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">SOA Case Study</div>
+        <h3>SOA 土坝溃败保险定价</h3>
+        <p class="meta">巨灾风险 · 损失分布拟合与纯保费测算</p>
+        <ul>
+          <li>针对土坝溃败所致损失的巨灾特征，梳理风险暴露与损失形成机制。</li>
+          <li>对历史损失数据进行分布拟合与参数估计，刻画尾部风险与极端情景。</li>
+          <li>计算期望损失与纯保费，并讨论免赔额、赔付限额等条款对定价的影响。</li>
+        </ul>
+        <div class="tags">
+          <span>SOA</span><span>巨灾风险</span><span>损失分布</span><span>纯保费</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section id="contact">
+    <h2 class="sec-title">联系方式 <span class="en">Contact</span></h2>
+    <div class="contact">
+      <p>欢迎就精算定价、保险产品与研究工作交流，期待与你联系。</p>
+      <a class="mail" href="mailto:1535968033@qq.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+          <path d="M3 6.5l9 6.5 9-6.5"></path>
+        </svg>
+        1535968033@qq.com
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 董思佳 Sia Dong</footer>
+
+</body>
+</html>
