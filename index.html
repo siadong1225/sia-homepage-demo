@@ -33,6 +33,7 @@
     line-height:1.8;
     letter-spacing:.01em;
   }
+  body.modal-open{overflow:hidden;}
 
   a{color:var(--navy-2);text-decoration:none;}
   a:hover{text-decoration:underline;}
@@ -41,7 +42,7 @@
   .hero{
     background:linear-gradient(160deg,#1F4E79 0%,#26598A 55%,#1A4368 100%);
     color:#fff;
-    padding:clamp(48px,9vw,88px) 20px clamp(40px,7vw,72px);
+    padding:clamp(44px,8vw,84px) 20px clamp(40px,7vw,72px);
     position:relative;
     overflow:hidden;
   }
@@ -59,6 +60,34 @@
     position:relative;
     z-index:1;
   }
+  .hero-top{
+    display:flex;
+    align-items:center;
+    gap:clamp(20px,4.5vw,38px);
+    flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 320px;min-width:0;}
+
+  /* 照片 */
+  .avatar{
+    flex:none;
+    margin:0;
+    width:clamp(116px,20vw,152px);
+    aspect-ratio:1 / 1;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid rgba(255,255,255,.6);
+    outline:6px solid rgba(255,255,255,.12);
+    box-shadow:0 12px 30px rgba(0,0,0,.26);
+    background:rgba(255,255,255,.1);
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
   .hero h1{
     margin:0;
     font-size:clamp(30px,6.2vw,46px);
@@ -137,6 +166,16 @@
     opacity:.85;
   }
 
+  .sec-hint{
+    margin:-12px 0 18px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .sec-hint svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;opacity:.8;}
+
   /* ---------- 简介 ---------- */
   .about-card{
     background:var(--cream-2);
@@ -198,13 +237,19 @@
     padding:22px 22px 20px;
     display:flex;
     flex-direction:column;
+    cursor:pointer;
     transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
   }
-  .card:hover{
+  .card:hover,.card:focus-visible{
     transform:translateY(-3px);
     box-shadow:var(--shadow-hover);
     border-left-color:var(--navy-2);
+    outline:none;
   }
+  .card:focus-visible{
+    box-shadow:var(--shadow-hover),0 0 0 3px rgba(44,100,153,.35);
+  }
+  .card:active{transform:translateY(-1px);}
   .card .kicker{
     font-size:12px;
     letter-spacing:.16em;
@@ -265,6 +310,189 @@
     color:var(--navy);
     white-space:nowrap;
   }
+  .more{
+    margin-top:auto;
+    padding-top:16px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--navy-2);
+    letter-spacing:.02em;
+  }
+  .more svg{
+    width:15px;height:15px;flex:none;
+    fill:none;stroke:currentColor;stroke-width:2;
+    transition:transform .22s ease;
+  }
+  .card:hover .more svg,.card:focus-visible .more svg{transform:translateX(4px);}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:none;
+  }
+  .modal.open{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:clamp(14px,4vh,60px) clamp(12px,4vw,24px);
+  }
+  .modal-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(18,29,40,.55);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+    animation:fade .22s ease both;
+  }
+  .modal-panel{
+    position:relative;
+    width:100%;
+    max-width:720px;
+    max-height:calc(100vh - clamp(28px,8vh,120px));
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--cream-2);
+    border-radius:18px;
+    box-shadow:0 26px 60px rgba(12,22,32,.36);
+    padding:clamp(24px,4.6vw,38px);
+    animation:rise .26s cubic-bezier(.22,.75,.3,1) both;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .modal-close{
+    position:absolute;
+    top:14px;right:14px;
+    width:38px;height:38px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:var(--cream);
+    color:var(--ink-soft);
+    cursor:pointer;
+    padding:0;
+    transition:background .18s ease,color .18s ease,transform .18s ease;
+  }
+  .modal-close:hover{background:var(--navy-soft);color:var(--navy);transform:rotate(90deg);}
+  .modal-close:focus-visible{outline:3px solid rgba(44,100,153,.4);outline-offset:2px;}
+  .modal-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+
+  .m-kicker{
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--navy-2);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .m-title{
+    margin:0;
+    padding-right:44px;
+    font-size:clamp(19px,4vw,24px);
+    line-height:1.45;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .m-meta{
+    margin:10px 0 0;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .m-intro{
+    margin:18px 0 0;
+    padding:16px 18px;
+    border-radius:12px;
+    background:var(--navy-soft);
+    border-left:4px solid var(--navy);
+    font-size:15px;
+    line-height:1.85;
+    color:var(--ink);
+  }
+  .m-block{margin-top:26px;}
+  .m-block > h4{
+    margin:0 0 12px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--navy);
+    letter-spacing:.03em;
+  }
+  .m-block > h4::before{
+    content:"";
+    width:4px;height:1em;
+    border-radius:2px;
+    background:var(--navy-2);
+    flex:none;
+  }
+  .m-block ol,.m-block ul{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    display:grid;
+    gap:9px;
+  }
+  .m-block ol{counter-reset:step;}
+  .m-block ul li,.m-block ol li{
+    position:relative;
+    padding-left:26px;
+    font-size:14.8px;
+    line-height:1.8;
+    color:var(--ink);
+  }
+  .m-block ul li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:.68em;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--navy-2);
+    opacity:.6;
+  }
+  .m-block ol li{counter-increment:step;}
+  .m-block ol li::before{
+    content:counter(step);
+    position:absolute;
+    left:0;top:.32em;
+    width:18px;height:18px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--navy-soft);
+    color:var(--navy);
+    font-size:11px;
+    font-weight:700;
+    line-height:1;
+  }
+  .m-block p{
+    margin:0;
+    font-size:14.8px;
+    line-height:1.85;
+    color:var(--ink);
+  }
+  .m-block p + p{margin-top:10px;}
+  .m-tags{
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .m-tags span{
+    font-size:12.5px;
+    padding:3px 11px;
+    border-radius:6px;
+    background:var(--navy-soft);
+    color:var(--navy);
+  }
 
   /* ---------- 联系方式 ---------- */
   .contact{
@@ -319,10 +547,12 @@
     .edu .year{margin-left:0;}
     .grid{grid-template-columns:1fr;}
     .card{padding:20px 18px 18px;}
+    .hero-top{gap:18px;}
+    .avatar{width:104px;}
   }
 
   @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;}
+    *{transition:none!important;animation:none!important;}
     html{scroll-behavior:auto;}
   }
 </style>
@@ -331,11 +561,18 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <h1>
-      <span class="en">Sia Dong</span>
-      董思佳
-    </h1>
-    <p class="tagline">精算与保险方向 · 从风险定价的数学建模，到固收与咨询的实务落地。</p>
+    <div class="hero-top">
+      <figure class="avatar">
+        <img src="avatar.jpg" alt="董思佳的照片">
+      </figure>
+      <div class="hero-text">
+        <h1>
+          <span class="en">Sia Dong</span>
+          董思佳
+        </h1>
+        <p class="tagline">精算与保险方向 · 从风险定价的数学建模，到固收与咨询的实务落地。</p>
+      </div>
+    </div>
     <ul class="chips">
       <li>湖南大学 · 精算学本科</li>
       <li>复旦大学 · 保险专硕在读</li>
@@ -380,9 +617,13 @@
   <!-- 实习经历 -->
   <section id="internship">
     <h2 class="sec-title">实习经历 <span class="en">Internship</span></h2>
+    <p class="sec-hint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      点击卡片查看项目详情
+    </p>
     <div class="grid">
 
-      <article class="card">
+      <article class="card" role="button" tabindex="0" aria-haspopup="dialog" data-key="intern-fixed-income">
         <div class="kicker">Fixed Income</div>
         <h3>某券商 · 固定收益部</h3>
         <p class="meta">固收研究 / 交易支持 · 实习</p>
@@ -394,9 +635,13 @@
         <div class="tags">
           <span>债券市场</span><span>收益率曲线</span><span>信用利差</span><span>Excel / Python</span>
         </div>
+        <span class="more">
+          查看详情
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
       </article>
 
-      <article class="card">
+      <article class="card" role="button" tabindex="0" aria-haspopup="dialog" data-key="intern-consulting">
         <div class="kicker">Consulting</div>
         <h3>四大会计师事务所 · 咨询</h3>
         <p class="meta">咨询实习生 · 金融服务方向</p>
@@ -408,6 +653,10 @@
         <div class="tags">
           <span>行业研究</span><span>数据分析</span><span>访谈纪要</span><span>汇报材料</span>
         </div>
+        <span class="more">
+          查看详情
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
       </article>
 
     </div>
@@ -416,9 +665,13 @@
   <!-- 科研项目 -->
   <section id="research">
     <h2 class="sec-title">科研项目 <span class="en">Research</span></h2>
+    <p class="sec-hint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      点击卡片查看项目详情
+    </p>
     <div class="grid">
 
-      <article class="card">
+      <article class="card" role="button" tabindex="0" aria-haspopup="dialog" data-key="research-markov">
         <div class="kicker">Actuarial Modeling</div>
         <h3>基于 Markov 链的重大疾病保险定价研究</h3>
         <p class="meta">多状态模型 · 健康—患病—身故转移</p>
@@ -430,9 +683,13 @@
         <div class="tags">
           <span>Markov 链</span><span>多状态模型</span><span>重疾险定价</span><span>敏感性分析</span>
         </div>
+        <span class="more">
+          查看详情
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
       </article>
 
-      <article class="card">
+      <article class="card" role="button" tabindex="0" aria-haspopup="dialog" data-key="research-soa">
         <div class="kicker">SOA Case Study</div>
         <h3>SOA 土坝溃败保险定价</h3>
         <p class="meta">巨灾风险 · 损失分布拟合与纯保费测算</p>
@@ -444,6 +701,10 @@
         <div class="tags">
           <span>SOA</span><span>巨灾风险</span><span>损失分布</span><span>纯保费</span>
         </div>
+        <span class="more">
+          查看详情
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
       </article>
 
     </div>
@@ -467,6 +728,283 @@
 </main>
 
 <footer>© 2026 董思佳 Sia Dong</footer>
+
+<!-- 详情弹窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" id="modal-close" type="button" aria-label="关闭详情">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ====== 详情内容：想改文字，只改这里即可 ====== */
+  var DATA = {
+    "intern-fixed-income": {
+      kicker: "Fixed Income",
+      title: "某券商 · 固定收益部",
+      meta: "固收研究 / 交易支持 · 实习",
+      intro: "在固定收益部实习期间，主要配合研究员与交易员完成债券市场的数据跟踪、曲线与利差分析，" +
+             "并参与宏观利率与流动性专题的资料整理，是第一次把课堂上的利息理论放进真实市场里对照。",
+      blocks: [
+        {
+          h: "主要工作",
+          type: "ol",
+          items: [
+            "每日跟踪利率债（国债、国开债、地方债）与信用债的一级发行计划、发行结果与二级成交数据，维护并更新部门市场数据台账。",
+            "协助搭建收益率曲线与信用利差分析表，按期限结构与评级分层计算关键期限利差、期限利差与等级利差，输出周度市场观察。",
+            "整理宏观利率与银行间流动性的高频指标（资金价格、公开市场操作、超储与供给节奏等），形成可复用的数据底稿。",
+            "支持研究报告撰写，完成数据核对、图表绘制与结论段的资料准备。"
+          ]
+        },
+        {
+          h: "方法与工具",
+          type: "ul",
+          items: [
+            "用 Python（pandas）批量清洗与合并中债估值、成交明细等多来源数据，把原本手工半天的台账压缩到分钟级更新。",
+            "在 Excel 中用数据透视表与函数搭建可交互的曲线与利差看板，方便研究员快速切换期限与评级维度。",
+            "了解收益率曲线拟合（如 Nelson-Siegel 类方法）的基本思路，能读懂曲线形态变化背后的期限溢价与流动性含义。"
+          ]
+        },
+        {
+          h: "收获与思考",
+          type: "ul",
+          items: [
+            "建立了「数据 → 曲线 → 利差 → 结论」的分析链条意识：先保证口径一致，再谈观点。",
+            "理解了固收研究的纪律性——同一个指标在不同口径下会给出不同结论，因此数据来源与计算口径必须写清。",
+            "更清楚地看到精算与固收在「利率与期限」上的共通之处，也补上了我在金融市场实务上的短板。"
+          ]
+        }
+      ],
+      tags: ["债券市场", "收益率曲线", "信用利差", "流动性跟踪", "Excel / Python"]
+    },
+
+    "intern-consulting": {
+      kicker: "Consulting",
+      title: "四大会计师事务所 · 咨询",
+      meta: "咨询实习生 · 金融服务方向",
+      intro: "在金融服务方向的咨询团队实习，参与保险与金融机构的咨询项目。工作围绕行业研究、业务梳理与交付物制作展开，" +
+             "最大的训练是学会把一个模糊的问题拆成可以回答的小问题。",
+      blocks: [
+        {
+          h: "主要工作",
+          type: "ol",
+          items: [
+            "负责项目所需的行业研究与竞品数据收集整理，包括寿险与财险的产品结构、渠道变化与经营指标对比。",
+            "协助梳理客户业务流程，参与访谈并整理访谈纪要，从大量口语化信息中提炼关键问题与改进建议。",
+            "支持交付物制作，完成数据核对、图表绘制与汇报材料撰写，确保口径一致、结论可回溯。"
+          ]
+        },
+        {
+          h: "方法与工具",
+          type: "ul",
+          items: [
+            "结构化拆解：用议题树（issue tree）把一个业务问题拆成互斥且穷尽的小问题，再逐个找证据。",
+            "信息整理：把访谈纪要按「现象—原因—影响—建议」四栏归档，便于后续快速调用。",
+            "呈现表达：汇报材料遵循「结论先行」原则，图表一页只说一件事。"
+          ]
+        },
+        {
+          h: "收获与思考",
+          type: "ul",
+          items: [
+            "学会了在信息不完整的情况下先给出可讨论的初稿，而不是等资料齐全再动手。",
+            "对保险机构的实际经营逻辑有了更直观的认识，也更能理解产品定价之外的成本与渠道约束。",
+            "锻炼了沟通与进度管理能力：及时同步、明确交付边界，是项目推进中最容易被低估的部分。"
+          ]
+        }
+      ],
+      tags: ["行业研究", "数据分析", "访谈纪要", "议题树", "汇报材料"]
+    },
+
+    "research-markov": {
+      kicker: "Actuarial Modeling",
+      title: "基于 Markov 链的重大疾病保险定价研究",
+      meta: "多状态模型 · 健康—患病—身故转移",
+      intro: "重大疾病保险的传统定价多依赖单重或多重脱残模型，本项目尝试用连续时间 Markov 链刻画被保险人在" +
+             "「健康—患病—身故」之间的转移过程，让保费与准备金能更细致地反映疾病发生后的持续状态。",
+      blocks: [
+        {
+          h: "研究思路",
+          type: "ol",
+          items: [
+            "把被保险人的状态划分为健康、患病（重疾确诊后生存）、身故等状态，明确各状态之间的可转移路径与吸收态。",
+            "构建连续时间 Markov 链定价框架，用转移强度（转移率）描述状态间的瞬时转移风险，并写出对应的 Kolmogorov 前向/后向微分方程。",
+            "结合重疾经验发生率表与生命表，估计各转移强度，得到转移概率矩阵 P(t) 与状态占用概率。",
+            "在生存模型下建立给付与保费的期望现值平衡式，数值求解净保费与期末／期中准备金。",
+            "对发病率水平、折现率与转移强度做敏感性分析，观察定价结果的稳健性。"
+          ]
+        },
+        {
+          h: "核心模型要点",
+          type: "ul",
+          items: [
+            "状态空间：{健康 H，患病 S，身故 D}，其中 D 为吸收态，H 与 S 之间存在双向转移（患病与康复／带病生存）。",
+            "转移强度矩阵 Q 的非对角元素即瞬时转移率，行和为 0；转移概率矩阵满足 P′(t) = P(t)·Q。",
+            "给付建模：重疾确诊时给付保额，同时考虑生存给付与身故给付的差异。",
+            "保费与准备金均以状态占用概率加权，得到分状态的条件期望现值。"
+          ]
+        },
+        {
+          h: "所用工具",
+          type: "ul",
+          items: [
+            "MATLAB / Python（NumPy、SciPy）实现矩阵指数与常微分方程数值求解。",
+            "基于经验数据做参数估计与拟合检验，并用蒙特卡洛模拟交叉验证结果。",
+            "Excel 用于整理敏感性分析表格与结果呈现。"
+          ]
+        },
+        {
+          h: "结论与收获",
+          type: "ul",
+          items: [
+            "多状态模型相比单一存活／身故模型，能更真实地反映重疾确诊后的持续保障成本，保费结果整体更贴近风险实质。",
+            "数值求解的稳定性对转移强度参数较敏感，参数估计的准确性直接决定定价的可靠程度。",
+            "这套方法同样适用于长期护理险、失能收入损失险等依赖多状态转移的产品，是本项目最想延伸的方向。"
+          ]
+        }
+      ],
+      tags: ["Markov 链", "多状态模型", "转移强度", "重疾险定价", "准备金", "敏感性分析"]
+    },
+
+    "research-soa": {
+      kicker: "SOA Case Study",
+      title: "SOA 土坝溃败保险定价",
+      meta: "巨灾风险 · 损失分布拟合与纯保费测算",
+      intro: "本项目基于 SOA 案例，围绕土坝溃败（dam failure）所致损失的巨灾特征，完成从风险识别、" +
+             "损失分布拟合到纯保费测算的完整定价流程，重点在于如何用分布刻画低频高损的尾部风险。",
+      blocks: [
+        {
+          h: "研究步骤",
+          type: "ol",
+          items: [
+            "梳理风险暴露与损失形成机制：明确土坝溃败的触发因素、受损标的范围，以及损失在时间与空间上的聚集性。",
+            "对历史损失数据进行描述性统计，观察数据的偏度与厚尾特征，剔除或说明异常值处理口径。",
+            "选取候选损失分布（如对数正态、Pareto、Gamma 等）进行拟合，用参数估计与拟合优度检验选择最优模型。",
+            "基于拟合分布计算期望损失与纯保费，并给出一定置信水平下的分位数（如 VaR、TVaR）作为风险度量。",
+            "讨论免赔额、赔付限额与共保比例等条款对纯保费与自留风险的影响，做情景对比。"
+          ]
+        },
+        {
+          h: "关键结论",
+          type: "ul",
+          items: [
+            "损失数据呈现明显厚尾特征，尾部参数的选择对纯保费的影响远大于主体分布的拟合差异。",
+            "免赔额对降低纯保费的效果显著，但对极端巨灾损失的削减有限，说明条款设计需要与再保安排配合。",
+            "单一分布难以同时拟合主体与尾部，实务中常采用分段拟合或极值理论（EVT）单独刻画尾部。"
+          ]
+        },
+        {
+          h: "所用工具",
+          type: "ul",
+          items: [
+            "R / Python 完成分布拟合、参数估计与拟合优度检验。",
+            "蒙特卡洛模拟生成损失情景，验证解析结果并测算分位数风险度量。",
+            "Excel 用于条款情景对比与结果呈现。"
+          ]
+        },
+        {
+          h: "收获与思考",
+          type: "ul",
+          items: [
+            "理解了「低频高损」风险的定价难点：可用的历史样本少，模型风险与参数不确定性都很大。",
+            "学会在结论中明确说明假设与局限，而不是只给一个漂亮的数字。",
+            "对巨灾保险、再保险与政府／保险合作机制的设计有了更具体的认识。"
+          ]
+        }
+      ],
+      tags: ["SOA", "巨灾风险", "损失分布拟合", "厚尾", "纯保费", "免赔额与限额"]
+    }
+  };
+
+  var modal = document.getElementById("modal");
+  var body = document.getElementById("modal-body");
+  var closeBtn = document.getElementById("modal-close");
+  var lastFocused = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function blockHTML(b) {
+    var inner = b.items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var tag = b.type === "ol" ? "ol" : "ul";
+    return '<div class="m-block"><h4>' + esc(b.h) + "</h4><" + tag + ">" + inner + "</" + tag + "></div>";
+  }
+
+  function render(d) {
+    var html = "";
+    html += '<div class="m-kicker">' + esc(d.kicker) + "</div>";
+    html += '<h3 class="m-title" id="modal-title">' + esc(d.title) + "</h3>";
+    html += '<p class="m-meta">' + esc(d.meta) + "</p>";
+    if (d.intro) html += '<p class="m-intro">' + esc(d.intro) + "</p>";
+    html += d.blocks.map(blockHTML).join("");
+    if (d.tags && d.tags.length) {
+      html += '<div class="m-tags">' + d.tags.map(function (t) {
+        return "<span>" + esc(t) + "</span>";
+      }).join("") + "</div>";
+    }
+    body.innerHTML = html;
+  }
+
+  function open(key) {
+    var d = DATA[key];
+    if (!d) return;
+    lastFocused = document.activeElement;
+    render(d);
+    modal.hidden = false;
+    modal.classList.add("open");
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal-panel").scrollTop = 0;
+    closeBtn.focus();
+    document.addEventListener("keydown", onKeydown);
+  }
+
+  function close() {
+    modal.classList.remove("open");
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    body.innerHTML = "";
+    document.removeEventListener("keydown", onKeydown);
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+    lastFocused = null;
+  }
+
+  function onKeydown(e) {
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // 焦点锁在弹窗内
+    var focusables = modal.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])");
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  // 卡片：点击 / 回车 / 空格
+  document.querySelectorAll(".card[data-key]").forEach(function (card) {
+    card.addEventListener("click", function () { open(card.dataset.key); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        open(card.dataset.key);
+      }
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  modal.querySelector("[data-close]").addEventListener("click", close);
+})();
+</script>
 
 </body>
 </html>
