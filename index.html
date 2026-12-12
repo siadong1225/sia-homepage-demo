@@ -278,10 +278,10 @@ footer{text-align:center;padding:40px 20px 46px;color:var(--ink-3);font-size:12.
 
 <div class="stats">
   <div class="stats-in">
-    <div class="stat"><div class="num" data-to="4">0</div><div class="lab">段实习经历</div></div>
-    <div class="stat"><div class="num" data-to="7">0</div><div class="lab">项研究与竞赛</div></div>
-    <div class="stat"><div class="num" data-to="3">0</div><div class="lab">年精算训练</div></div>
-    <div class="stat"><div class="num" data-to="1" data-suffix="万+">0</div><div class="lab">字课题报告</div></div>
+    <div class="stat"><div class="num" data-to="4">4</div><div class="lab">段实习经历</div></div>
+    <div class="stat"><div class="num" data-to="7">7</div><div class="lab">项研究与竞赛</div></div>
+    <div class="stat"><div class="num" data-to="3">3</div><div class="lab">年精算训练</div></div>
+    <div class="stat"><div class="num" data-to="1" data-suffix="万+">1万+</div><div class="lab">字课题报告</div></div>
   </div>
 </div>
 
@@ -348,7 +348,7 @@ footer{text-align:center;padding:40px 20px 46px;color:var(--ink-3);font-size:12.
   <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
   <div class="drawer-mask" data-close></div>
   <div class="drawer-panel">
     <button class="drawer-close" id="d-close" type="button" aria-label="关闭详情">
@@ -467,21 +467,21 @@ var RESEARCH = [
     ]
   },
   {
-    kind:"科研 · SOA Case Study",cat:"project",color:"c-blue",
-    title:"SOA 土坝溃败保险定价",
-    meta:"巨灾风险 · 损失分布拟合与纯保费测算",
-    desc:"围绕土坝溃败的巨灾特征，完成从风险识别、损失分布拟合到纯保费测算的完整流程。",
-    tags:["SOA","巨灾风险","损失分布","厚尾","纯保费"],
+    kind:"科研 · 本科毕业论文",cat:"project",color:"c-blue",
+    title:"基于时序模型的湖南省医保基金支出的短期波动预测分析",
+    meta:"湖南大学本科生毕业论文 · 金融与统计学院 · 导师 沈建美",
+    desc:"用 SARIMA 与干预模型刻画医保基金支出的季节性与异常波动，为基金管理提供短期预测与决策参考。",
+    tags:["SARIMA","干预分析","IQR / STL","STL 分解","MAPE 14.38%"],
     blocks:[
-      {h:"研究步骤",type:"ol",items:[
-        "梳理风险暴露与损失形成机制，明确触发因素、受损标的范围与损失聚集性。",
-        "对历史损失做描述性统计，识别偏度与厚尾特征，说明异常值处理口径。",
-        "选取对数正态、Pareto、Gamma 等候选分布拟合，用拟合优度检验选择最优模型。",
-        "计算期望损失与纯保费，给出 VaR / TVaR 等分位数风险度量，讨论免赔额与赔付限额的影响。"
+      {h:"研究思路",type:"ol",items:[
+        "对原始医保支出数据做异常值检测，用 IQR 法与 STL 分解识别出 2022 年 6 月、2023 年 12 月、2024 年 9 月三个异常点，作为干预变量引入模型。",
+        "对数据做对数变换稳定方差，通过一阶差分与季节性差分消除趋势与季节性，结合 ACF / PACF 与 AIC 择优定阶。",
+        "构建 SARIMA 模型并叠加干预项，最终确定 SARIMA(1,1,1)(0,1,1,12) 为最优模型，完成残差诊断与 2025、2026 年支出预测。"
       ]},
       {h:"关键结论",type:"ul",items:[
-        "损失呈明显厚尾，尾部参数对纯保费的影响远大于主体分布拟合差异。",
-        "免赔额对降低纯保费效果显著，但对极端巨灾削减有限，需与再保安排配合。"
+        "医保支出具有明显季节性：12 月为年度支出高峰，2 月为低谷。",
+        "模型预测 MAPE 为 14.38%，具有较好精度；干预项有效捕捉了异常政策时点的冲击。",
+        "据预测结果为医保基金的年度预算安排与短期波动管理提出决策参考建议。"
       ]}
     ]
   },
@@ -584,10 +584,10 @@ function showDetail(d){
     (d.intro?'<p class="d-intro">'+esc(d.intro)+'</p>':'')+
     blocksHTML(d.blocks||[])+
     '<div class="d-tags">'+(d.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>';
-  document.getElementById('d-body').innerHTML=html;
+  document.getElementById('drawer-body').innerHTML=html;
   document.getElementById('drawer').classList.add('open');
   document.body.classList.add('locked');
-  document.getElementById('drawer-close').focus();
+  document.getElementById('d-close').focus();
 }
 function closeDetail(){
   document.getElementById('drawer').classList.remove('open');
@@ -633,7 +633,7 @@ document.getElementById('filters').addEventListener('click',function(e){
   });
 });
 
-document.getElementById('drawer-close').addEventListener('click',closeDetail);
+document.getElementById('d-close').addEventListener('click',closeDetail);
 document.querySelector('.drawer-mask').addEventListener('click',closeDetail);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail();});
 
@@ -666,18 +666,20 @@ if('IntersectionObserver' in window){
   // 不支持观察器则不加动画，内容默认可见
 }
 
-/* 数字动画 */
-var io2=new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    var el=e.target,to=+el.dataset.to,suf=el.dataset.suffix||'';
-    var t0=null;
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1);var v=Math.round(to*(1-Math.pow(1-p,3)));
-      el.textContent=v+suf;if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);io2.unobserve(el);
-  });
-},{threshold:.5});
-document.querySelectorAll('.stat .num').forEach(function(el){io2.observe(el);});
+/* 数字动画：HTML 中已写死真实值，动画仅作增强，不触发也不影响显示 */
+if('IntersectionObserver' in window){
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,to=+el.dataset.to,suf=el.dataset.suffix||'';
+      var t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1);var v=Math.round(to*(1-Math.pow(1-p,3)));
+        el.textContent=v+suf;if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);io2.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.stat .num').forEach(function(el){io2.observe(el);});
+}
 
 })();
 </script>
