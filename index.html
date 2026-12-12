@@ -204,8 +204,10 @@ footer{text-align:center;padding:40px 20px 46px;color:var(--ink-3);font-size:12.
 .d-tags span{font-size:12px;padding:4px 12px;border-radius:8px;background:rgba(157,174,155,.16);color:var(--ink-2);}
 
 /* 滚动入场 */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1);}
-.reveal.in{opacity:1;transform:none;}
+/* 默认可见；动画仅是增强，即使不触发也不影响阅读 */
+.reveal{opacity:1;transform:none;}
+.js-anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1);}
+.js-anim .reveal.in{opacity:1;transform:none;}
 
 #top{position:fixed;right:20px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);cursor:pointer;box-shadow:var(--shadow);display:none;place-items:center;z-index:70;transition:.2s;}
 #top:hover{background:var(--accent);color:#fff;}
@@ -234,7 +236,7 @@ footer{text-align:center;padding:40px 20px 46px;color:var(--ink-3);font-size:12.
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
-  .reveal{opacity:1;transform:none;}
+  .js-anim .reveal,.reveal{opacity:1!important;transform:none!important;}
 }
 </style>
 </head>
@@ -649,11 +651,20 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.getElementById('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
-/* 滚动入场 */
-var io=new IntersectionObserver(function(es){
-  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);});
+/* 滚动入场（仅作增强；有兜底，确保内容一定可见） */
+var revealEls=[].slice.call(document.querySelectorAll('.reveal'));
+function showAll(){revealEls.forEach(function(el){el.classList.add('in');});}
+if('IntersectionObserver' in window){
+  document.body.classList.add('js-anim');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.05,rootMargin:'0px 0px 60px 0px'});
+  revealEls.forEach(function(el,i){el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);});
+  // 兜底：1.5 秒后无论观察器是否触发，全部显示
+  setTimeout(showAll,1500);
+}else{
+  // 不支持观察器则不加动画，内容默认可见
+}
 
 /* 数字动画 */
 var io2=new IntersectionObserver(function(es){
